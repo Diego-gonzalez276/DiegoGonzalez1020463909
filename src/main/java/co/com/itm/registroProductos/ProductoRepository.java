@@ -3,10 +3,13 @@ package co.com.itm.registroProductos;
 
 import org.springframework.stereotype.Repository;
 
-import tools.jackson.core.type.TypeReference;
-import tools.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.core.exc.StreamReadException;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.DatabindException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.*;
 
 @Repository
@@ -16,7 +19,7 @@ public class ProductoRepository {
     private final String ARCHIVO_JSON = "productos.json";
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    public ProductoRepository() {
+    public ProductoRepository() throws StreamReadException, DatabindException, IOException {
         cargarDesdeArchivo();
     }
 
@@ -66,11 +69,16 @@ public class ProductoRepository {
     // --- MÉTODOS PRIVADOS PARA JSON ---
 
     private void guardarEnArchivo() {
-        objectMapper.writerWithDefaultPrettyPrinter()
-		        .writeValue(new File(ARCHIVO_JSON), productos.values());
+        try {
+			objectMapper.writerWithDefaultPrettyPrinter()
+			        .writeValue(new File(ARCHIVO_JSON), productos.values());
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
     }
 
-    private void cargarDesdeArchivo() {
+    private void cargarDesdeArchivo() throws StreamReadException, DatabindException, IOException {
         File archivo = new File(ARCHIVO_JSON);
         if (archivo.exists()) {
             List<Producto> lista = objectMapper.readValue(archivo, new TypeReference<List<Producto>>() {});

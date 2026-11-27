@@ -3,7 +3,11 @@ package co.com.itm.registroProductos;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import com.fasterxml.jackson.core.exc.StreamReadException;
+import com.fasterxml.jackson.databind.DatabindException;
+
 import java.io.File;
+import java.io.IOException;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 
@@ -14,7 +18,7 @@ class ProductoRepositoryTest {
     private ProductoRepository repo;
 
     @BeforeEach
-    void setUp() {
+    void setUp() throws StreamReadException, DatabindException, IOException {
         // Eliminar el archivo JSON antes de cada prueba para que empiecen limpias
         File archivo = new File("productos.json");
         if (archivo.exists()) {

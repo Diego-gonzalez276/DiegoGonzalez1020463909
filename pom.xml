@@ -5,39 +5,33 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.1.2</version>
+		<version>3.3.5</version> <!-- Versión ESTABLE -->
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>co.com.itm.registroProductos</groupId>
 	<artifactId>registro-productos</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>registro-productos</name>
-	<description>mplementación de CRUD para el Registro de Productos (Crear, Leer, Actualizar, Eliminar)</description>
-	<url/>
-	<licenses>
-		<license/>
-	</licenses>
-	<developers>
-		<developer/>
-	</developers>
-	<scm>
-		<connection/>
-		<developerConnection/>
-		<tag/>
-		<url/>
-	</scm>
+	<description>Implementación de CRUD para el Registro de Productos</description>
+	
 	<properties>
-		<java.version>21</java.version>
+		<java.version>17</java.version>
 		<maven-jar-plugin.version>3.4.2</maven-jar-plugin.version>
 		<maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.version>5.10.2</junit.version>
 	</properties>
+	
 	<dependencies>
+		<!-- Dependencia web correcta para Spring Boot 3.x -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-webmvc</artifactId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
 		</dependency>
 
 		<dependency>
@@ -46,12 +40,14 @@
 			<scope>runtime</scope>
 			<optional>true</optional>
 		</dependency>
+		
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
 		</dependency>
-		 <dependency>
+
+		<dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <version>${junit.version}</version>
@@ -87,5 +83,4 @@
             </plugin>
 		</plugins>
 	</build>
-
 </project>

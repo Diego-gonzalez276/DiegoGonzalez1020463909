@@ -1,15 +1,19 @@
 package co.com.itm.registroProductos;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import com.fasterxml.jackson.core.exc.StreamReadException;
+import com.fasterxml.jackson.databind.DatabindException;
+
 @SpringBootApplication
 public class RegistroProductosApplication {
 
-	  public static void main(String[] args) {
+	  public static void main(String[] args) throws StreamReadException, DatabindException, IOException {
 	        ProductoRepository repo = new ProductoRepository();
 	        Scanner sc = new Scanner(System.in);
 	        int opcion;
