@@ -23,6 +23,10 @@ jobs:
         distribution: 'temurin'
         cache: maven
 
-    # 3. Ejecuta pruebas y genera el paquete con Maven Wrapper 3.10.0
+    # 3. Otorga permisos de ejecución al Maven Wrapper en Linux
+    - name: Grant execute permission for mvnw
+      run: chmod +x mvnw
+
+    # 4. Ejecuta pruebas y genera el paquete con Maven Wrapper
     - name: Build with Maven
       run: ./mvnw -B clean verify --file pom.xml
