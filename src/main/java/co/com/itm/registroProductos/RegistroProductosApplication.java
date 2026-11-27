@@ -52,6 +52,7 @@ public class RegistroProductosApplication {
 	                        );
 	                    }
 	                    case 4 -> {
+	                    	System.out.println("Actualizacion Producto");
 	                        System.out.print("ID a actualizar: "); int id = Integer.parseInt(sc.nextLine());
 	                        System.out.print("Nuevo nombre: "); String n = sc.nextLine();
 	                        System.out.print("Nueva descripción: "); String d = sc.nextLine();
