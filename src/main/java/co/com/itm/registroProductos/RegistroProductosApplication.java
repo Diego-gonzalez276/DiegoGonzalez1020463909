@@ -32,6 +32,7 @@ public class RegistroProductosApplication {
 	            try {
 	                switch (opcion) {
 	                    case 1 -> {
+	                    	System.out.println("Producto");
 	                        System.out.print("Nombre: "); String n = sc.nextLine();
 	                        System.out.print("Descripción: "); String d = sc.nextLine();
 	                        System.out.print("Precio: "); double p = Double.parseDouble(sc.nextLine());
